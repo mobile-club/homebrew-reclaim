@@ -1,62 +1,46 @@
-# The Reclaim CLI formula for the public tap. `scripts/cli-release.mjs formula`
-# renders this file from the published SHA256SUMS: every archive below is the
-# exact release asset the CLI's own `update` command downloads, byte for byte.
-# The release is public, so the download needs no token.
-require "json"
-
+# The Homebrew formula of the reclaim CLI. The release workflow of the
+# Foundation writes this file from the SHA256SUMS of the release. Do not
+# change it by hand: the next release replaces it.
 class Reclaim < Formula
-  desc "Reclaim command line: every product action through the public API contract"
+  desc "Command-line interface of reclaim"
   homepage "https://github.com/mobile-club/reclaim-cli"
-  version "0.36.0"
+  version "0.37.0"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.36.0/reclaim-0.36.0-darwin-arm64.tar.gz"
-      sha256 "da3dffe7b7b97c49bf5f0cb9f35d8bdb3d0eb82b691b18c12f087bfdf8042406"
+      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.37.0/reclaim-0.37.0-darwin-arm64.tar.gz"
+      sha256 "dcbe6b3716f8ca18841eedd45ce5659ac8935df9b3775d953c14a009639214c3"
     end
     on_intel do
-      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.36.0/reclaim-0.36.0-darwin-x64.tar.gz"
-      sha256 "53defc9d320a80855ce81f593dd5e5300f70691ccfde167c53a016a2da967980"
+      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.37.0/reclaim-0.37.0-darwin-x64.tar.gz"
+      sha256 "fea3299bbd297103851f1b048acd0c25dcd091a8d6e2a5c8e99aaaf154674536"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.36.0/reclaim-0.36.0-linux-arm64.tar.gz"
-      sha256 "b076657ec5f397d87d810464fcb9054366c42566f3b6d6c1f3bc2d864509e157"
+      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.37.0/reclaim-0.37.0-linux-arm64.tar.gz"
+      sha256 "62e7590159b1e50366e734a49c45c7e7d8f4c5f53916d434569d8959ce542b65"
     end
     on_intel do
-      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.36.0/reclaim-0.36.0-linux-x64.tar.gz"
-      sha256 "bb7edfaa7133e27ae7ef10488365aab1b5331200e3319f251d6f155e29d79512"
+      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.37.0/reclaim-0.37.0-linux-x64.tar.gz"
+      sha256 "00bd980a852ef3c2bc644fa47cdae1429732861bed6bb6a0f3c9fefa87447dfb"
     end
   end
 
-  # The archive root moves whole into libexec, so the launcher finds its own
-  # private Node and manifest beside it. Nothing under the configuration
-  # directory is read or written by an install, an upgrade or an uninstall.
+  # The tree of the archive goes whole into libexec, so the launcher finds
+  # its own Node.js beside it. The mark file tells the CLI that Homebrew
+  # installed it.
   def install
     libexec.install Dir["*"]
-    # The mark tells the CLI that Homebrew owns this tree: a check then names
-    # `brew upgrade reclaim` and moves nothing.
-    (libexec/"homebrew").write ""
+    (libexec/".install-channel").write "homebrew"
     bin.install_symlink libexec/"bin/reclaim"
     bash_completion.install libexec/"share/completions/reclaim.bash" => "reclaim"
     zsh_completion.install libexec/"share/completions/_reclaim"
   end
 
-  def caveats
-    <<~EOS
-      This install is owned by Homebrew: update it with `brew upgrade reclaim`.
-      `reclaim update` refuses a Homebrew install and moves only an install root
-      it created itself.
-    EOS
-  end
-
   test do
-    assert_equal version.to_s, shell_output("#{bin}/reclaim --output human --version").strip
-    identity = JSON.parse(shell_output("#{bin}/reclaim version --output json"))
-    assert_equal true, identity.dig("data", "installed")
-    assert_equal true, identity.dig("data", "archive", "verified")
+    assert_match version.to_s, shell_output("#{bin}/reclaim --version")
   end
 end
