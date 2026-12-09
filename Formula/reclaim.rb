@@ -4,28 +4,28 @@
 class Reclaim < Formula
   desc "Command-line interface of reclaim"
   homepage "https://github.com/mobile-club/reclaim-cli"
-  version "0.37.0"
+  version "0.38.0"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.37.0/reclaim-0.37.0-darwin-arm64.tar.gz"
-      sha256 "dcbe6b3716f8ca18841eedd45ce5659ac8935df9b3775d953c14a009639214c3"
+      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.38.0/reclaim-0.38.0-darwin-arm64.tar.gz"
+      sha256 "a4933d777b25bf4cea74d69029523df76e725daba23e92def3005f6e401d5b91"
     end
     on_intel do
-      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.37.0/reclaim-0.37.0-darwin-x64.tar.gz"
-      sha256 "fea3299bbd297103851f1b048acd0c25dcd091a8d6e2a5c8e99aaaf154674536"
+      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.38.0/reclaim-0.38.0-darwin-x64.tar.gz"
+      sha256 "d98cb999234c002264c9b1032f20af16bee02deec095cc3aaf5588562ac1ae3d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.37.0/reclaim-0.37.0-linux-arm64.tar.gz"
-      sha256 "62e7590159b1e50366e734a49c45c7e7d8f4c5f53916d434569d8959ce542b65"
+      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.38.0/reclaim-0.38.0-linux-arm64.tar.gz"
+      sha256 "1b81864cb31e45b361422648f8af6699259332117ca8631530f03f3e2b93da16"
     end
     on_intel do
-      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.37.0/reclaim-0.37.0-linux-x64.tar.gz"
-      sha256 "00bd980a852ef3c2bc644fa47cdae1429732861bed6bb6a0f3c9fefa87447dfb"
+      url "https://github.com/mobile-club/reclaim-cli/releases/download/v0.38.0/reclaim-0.38.0-linux-x64.tar.gz"
+      sha256 "3ca2b6a321eae35b13c107191fe0d0a5a6c6503743f0567c15ad85be6a8f2514"
     end
   end
 
